@@ -65,14 +65,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="machine-title" id="title-${machineId}" style="flex-shrink: 0;">
                         ${machineId} <span style="color: #94a3b8; font-size: 0.4vw; font-weight: bold; margin-left: 1vw; padding: 0.2vw 0.5vw; background: rgba(0,0,0,0.3); border-radius: 0.5vw;">...</span>
                     </div>
-                    <div class="grid-wrapper" data-grid-id="grid-${index}" style="padding: 0.4vw; box-sizing: border-box; container-type: size; flex: 1; display: flex; flex-direction: column; min-height: 0;">
+                    <div class="grid-wrapper" data-grid-id="grid-${index}" style="padding: 0.1vw; box-sizing: border-box; container-type: size; flex: 1; display: flex; flex-direction: column; min-height: 0;">
                         <div class="grid-stack" id="grid-${index}" style="flex: 1; width: 100%;"></div>
                     </div>
                 </div>
             `;
         container.insertAdjacentHTML("beforeend", cardHtml);
 
-        const gridMarginValue = 2;
+        const gridMarginValue = 1;
         const grid = GridStack.init({
           column: designerCols,
           maxRow: designerRows,
@@ -105,7 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
             h: parseInt(widget.h) || 2,
             id: widget.id,
             content: `
-                        <div style="height: 100%; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(145deg, #1a1c23 0%, #121418 100%); border: 0.1vw solid #2a2d35; border-radius: 0.4vw; box-shadow: inset 0 0.5vw 1vw rgba(0,0,0,0.5); box-sizing: border-box; overflow: hidden;">
+                        <div style="height: 100%; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(145deg, #1a1c23 0%, #121418 100%); border: none; border-radius: 0.4vw; box-shadow: inset 0 0.5vw 1vw rgba(0,0,0,0.5); box-sizing: border-box; overflow: hidden;">
                             <div style="font-size: 6cqmin; font-weight: bold; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.1vw; margin-bottom: 2cqmin; text-align: center; width: 90%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                                 ${widget.id}
                             </div>
@@ -167,32 +167,67 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Veri Simülasyonu
-  setInterval(() => {
-    currentMapping.forEach(mapObj => {
-      const machineId = mapObj.machineId;
-      const spId = activeSpMap[machineId];
-      if (!spId) return;
+  async function verileriGuncelle() {
+    // 1. Ekrandaki şablonda bulunan tüm makine eşleşmelerini dönüyoruz
+    for (let mapObj of currentMapping) {
 
-      const currentTemplate = templates[currentIndex];
-      const spDesign = andonSpDesigns[spId] || (currentTemplate.designs ? currentTemplate.designs[spId] : []) || [];
+      // JSON veya LocalStorage'dan gelen makine kodu (Örn: "M01" veya "MO01")
+      const jsonMachineId = mapObj.machineId;
 
-      spDesign.forEach(widget => {
-        const valElement = document.getElementById(`val-${machineId}-${widget.id}`);
-        if (valElement) {
-          if (widget.id === "OEE Değeri") {
-            const oee = Math.floor(Math.random() * (100 - 60) + 60);
-            valElement.innerText = "%" + oee;
-            valElement.style.color = oee < 75 ? "#ff3333" : (oee < 85 ? "#ffaa00" : "#00ff88");
-          } else if (widget.id === "Üretim") {
-            valElement.innerText = Math.floor(Math.random() * 500);
-          } else if (widget.id === "Stok") {
-            valElement.innerText = Math.floor(Math.random() * 100);
-          } else {
-            // Tanımsız değerler için
-            valElement.innerText = Math.floor(Math.random() * 100);
-          }
+      const spId = activeSpMap[jsonMachineId];
+      if (!spId) continue;
+
+      try {
+        // 2. JSON'dan aldığımız makine kodu ile C# API'mize istek atıyoruz
+        // Bu işlem her makine için kendi veritabanı kaydını sorgular (Eşleştirme adımı)
+        const response = await fetch(`/Home/MakineDurumGetirApi?makineKodu=${jsonMachineId}`);
+
+        if (!response.ok) {
+          console.error(`${jsonMachineId} kodu veritabanında bulunamadı veya API hatası.`);
+          continue;
         }
-      });
-    });
-  }, 2000);
+
+        const spData = await response.json();
+
+        // 3. Eğer veritabanından bu makineye ait bir kayıt döndüyse
+        if (spData) {
+          const currentTemplate = templates[currentIndex];
+          const spDesign = andonSpDesigns[spId] || (currentTemplate.designs ? currentTemplate.designs[spId] : []) || [];
+
+          // 4. Bu makineye ait ekrandaki tüm widget'ları (OEE, Üretim, Duruş vb.) buluyoruz
+          spDesign.forEach(widget => {
+            // HTML üzerindeki doğru element kimliğini yakalıyoruz
+            const valElement = document.getElementById(`val-${jsonMachineId}-${widget.id}`);
+            const containerElement = valElement ? valElement.parentElement : null;
+
+            if (valElement && containerElement) {
+
+              // 5. Veritabanından dönen gerçek değeri (Örn: "936844 d") widget'ın içine yazıyoruz
+              valElement.innerText = spData.value || "--";
+
+              // 6. Veritabanından o makine için anlık dönen renk kodlarını karta giydiriyoruz
+              if (spData.backColor) {
+                containerElement.style.background = `#${spData.backColor}`; // Arka plan (Örn: Turuncu)
+              }
+              if (spData.foreColor) {
+                valElement.style.color = `#${spData.foreColor}`;       // Yazı rengi (Örn: Kırmızı)
+              }
+            }
+          });
+        } else {
+          // Eğer veritabanından o makine kodu için veri gelmediyse (Aktif işlem yoksa) "--" yazabiliriz
+          console.log(`${jsonMachineId} için veritabanında aktif bir işlem/duruş kaydı yok.`);
+        }
+
+      } catch (error) {
+        console.error(`${jsonMachineId} eşleştirmesi yapılırken hata oluştu:`, error);
+      }
+    }
+  }
+
+  // Sayfa açılır açılmaz eşleştirmeyi başlat
+  verileriGuncelle();
+
+  // Her 5 saniyede bir veritabanındaki yeni değerleri ve renkleri kontrol et, ekranı güncelle
+  setInterval(verileriGuncelle, 5000);
 });

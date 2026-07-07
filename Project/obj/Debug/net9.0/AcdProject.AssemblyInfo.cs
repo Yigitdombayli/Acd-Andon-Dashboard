@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("95042d3e-fcf0-45c6-a8ff-179b5e88c2df")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("AcdProject")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bd9d29fda8696737df7e1343d68dddccec12d341")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ec12f0d6605e047d15a8625b4b4130adef839b58")]
 [assembly: System.Reflection.AssemblyProductAttribute("AcdProject")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AcdProject")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

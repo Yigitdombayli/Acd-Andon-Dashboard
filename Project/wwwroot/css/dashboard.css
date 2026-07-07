@@ -3,7 +3,7 @@ body {
     background-image: radial-gradient(circle at 50% 0%, #111a24 0%, #050505 100%);
     color: #ffffff;
     margin: 0;
-    padding: 1vw; 
+    padding: 0.5vw; 
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     height: 100vh;
     box-sizing: border-box;
@@ -16,7 +16,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1vw;
+    margin-bottom: 0.5vw;
     padding: 0.5vw 1.5vw;
     background: rgba(15, 17, 21, 0.8);
     border: 0.1vw solid #1e222a;
@@ -50,7 +50,7 @@ body {
 #mainDashboardContainer {
     flex: 1;
     display: grid;
-    gap: 1.5vw; 
+    gap: 0.5vw; 
     width: 100%;
     min-height: 0;
 }

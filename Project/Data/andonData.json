@@ -1,37 +1,87 @@
 {
   "Machines": [
-    { "Id": "M01", "Name": "Makine 1 (CNC)" },
-    { "Id": "M02", "Name": "Makine 2 (Lazer Kesim)" },
-    { "Id": "M03", "Name": "Makine 3 (Pres Hattı)" },
-    { "Id": "M04", "Name": "Makine 4 (Paketleme)" },
-    { "Id": "M05", "Name": "Makine 5 (Fırın)" },
-    { "Id": "M06", "Name": "Makine 6 (CNC)" },
-    { "Id": "M07", "Name": "Makine 7 (CNC)" },
-    { "Id": "M08", "Name": "Makine 8 (CNC)" },
-    { "Id": "M09", "Name": "Makine 9 (CNC)" },
-    { "Id": "M010", "Name": "Makine 10 (CNC)" },
-    { "Id": "M011", "Name": "Makine 11 (CNC)" },
-    { "Id": "M012", "Name": "Makine 12 (CNC)" }
+    {
+      "Id": "MO01",
+      "Name": "Makine 1 (CNC)"
+    },
+    {
+      "Id": "MO02",
+      "Name": "Makine 2 (Lazer Kesim)"
+    },
+    {
+      "Id": "MO03",
+      "Name": "Makine 3 (Pres Hattı)"
+    },
+    {
+      "Id": "MO04",
+      "Name": "Makine 4 (Paketleme)"
+    },
+    {
+      "Id": "MO05",
+      "Name": "Makine 5 (Fırın)"
+    },
+    {
+      "Id": "MO06",
+      "Name": "Makine 6 (CNC)"
+    },
+    {
+      "Id": "MO07",
+      "Name": "Makine 7 (CNC)"
+    },
+    {
+      "Id": "MO08",
+      "Name": "Makine 8 (CNC)"
+    },
+    {
+      "Id": "MO09",
+      "Name": "Makine 9 (CNC)"
+    },
+    {
+      "Id": "MO010",
+      "Name": "Makine 10 (CNC)"
+    },
+    {
+      "Id": "MO011",
+      "Name": "Makine 11 (CNC)"
+    },
+    {
+      "Id": "MO012",
+      "Name": "Makine 12 (CNC)"
+    }
   ],
   "Procedures": [
     {
       "Id": "A",
       "Name": "A SP",
-      "Metrics": ["OEE Değeri", "Makine ID", "Üretim", "Stok"]
+      "Metrics": [
+        "OEE Değeri",
+        "Makine ID",
+        "Üretim",
+        "Stok"
+      ]
     },
     {
       "Id": "B",
       "Name": "B SP",
-      "Metrics": ["Duruş Sayısı", "Makine ID", "Hedef", "Gerçekleşen"]
+      "Metrics": [
+        "Duruş Sayısı",
+        "Makine ID",
+        "Hedef",
+        "Gerçekleşen"
+      ]
     },
     {
       "Id": "C",
       "Name": "C SP",
-      "Metrics": ["Sıcaklık", "Basınç", "Durum", "OEE Değeri"]
+      "Metrics": [
+        "Sıcaklık",
+        "Basınç",
+        "Durum",
+        "OEE Değeri"
+      ]
     }
   ],
-
-    "Templates": [
+  "Templates": [
     {
       "Id": "A",
       "Name": "A Teplates"
