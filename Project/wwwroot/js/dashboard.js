@@ -105,11 +105,11 @@ document.addEventListener("DOMContentLoaded", () => {
             h: parseInt(widget.h) || 2,
             id: widget.id,
             content: `
-                        <div style="height: 100%; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(145deg, #1a1c23 0%, #121418 100%); border: none; border-radius: 0.4vw; box-shadow: inset 0 0.5vw 1vw rgba(0,0,0,0.5); box-sizing: border-box; overflow: hidden;">
-                            <div style="font-size: 6cqmin; font-weight: bold; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.1vw; margin-bottom: 2cqmin; text-align: center; width: 90%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        <div style="height: 100%; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(26, 28, 35, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: none; border-radius: 0.4vw; box-shadow: 0 10px 30px rgba(0,0,0,0.5); box-sizing: border-box; overflow: hidden; transition: background 0.5s ease, border-color 0.5s ease;">
+                            <div style="font-family: 'Inter', sans-serif; font-size: 5cqmin; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.2vw; margin-bottom: 2cqmin; text-align: center; width: 90%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                                 ${widget.id}
                             </div>
-                            <div class="metric-value" id="val-${machineId}-${widget.id}" style="font-size: 11cqmin; font-weight: bold; color: #e2e8f0; text-shadow: 0 0 1vw rgba(255,255,255,0.2); text-align: center; width: 90%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                            <div class="metric-value" id="val-${machineId}-${widget.id}" style="font-family: 'Inter', sans-serif; font-size: 13cqmin; font-weight: 800; color: #ffffff; text-shadow: 0 0 1vw rgba(255,255,255,0.2); text-align: center; width: 90%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.5s ease;">
                                 --
                             </div>
                         </div>

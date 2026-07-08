@@ -1,10 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
 body {
     background-color: #050505;
     background-image: radial-gradient(circle at 50% 0%, #111a24 0%, #050505 100%);
     color: #ffffff;
     margin: 0;
     padding: 0.5vw; 
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     height: 100vh;
     box-sizing: border-box;
     overflow: hidden; 
@@ -18,10 +20,12 @@ body {
     align-items: center;
     margin-bottom: 0.5vw;
     padding: 0.5vw 1.5vw;
-    background: rgba(15, 17, 21, 0.8);
-    border: 0.1vw solid #1e222a;
+    background: rgba(15, 17, 21, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 0.1vw solid rgba(255, 255, 255, 0.05);
     border-radius: 0.5vw;
-    box-shadow: 0 0.5vw 1vw rgba(0,0,0,0.5);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     flex-shrink: 0;
 }
 
@@ -62,7 +66,7 @@ body {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 0 1vw rgba(0, 0, 0, 0.8);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .machine-title {
@@ -71,8 +75,8 @@ body {
     font-weight: 700;
     padding: 0.5vh 0;
     color: #00d2ff; 
-    background: #1c1c1c;
-    border-bottom: 0.2vw solid #333;
+    background: linear-gradient(180deg, #1c1c1c 0%, #111111 100%);
+    border-bottom: 0.1vw solid #2a2d35;
     text-transform: uppercase;
     letter-spacing: 0.1vw;
 }

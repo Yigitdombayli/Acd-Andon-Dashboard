@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AcdProject")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ec12f0d6605e047d15a8625b4b4130adef839b58")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3b2eeaa8cc2eb20b0e690b094053f01b688c0740")]
 [assembly: System.Reflection.AssemblyProductAttribute("AcdProject")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AcdProject")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

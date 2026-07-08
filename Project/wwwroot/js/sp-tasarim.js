@@ -20,7 +20,7 @@
                     if (andonSpDesigns[currentSpId]) {
                         const savedWidgets = andonSpDesigns[currentSpId].map(w => ({
                             ...w,
-                            content: `<div class="grid-stack-item-content p-2" style="height: 100%; width: 100%; background-color: #1f2937; border: 0.1vw solid #374151; border-radius: 0.4vw; display: flex; align-items: center; justify-content: center; cursor: grab; color: #f8fafc; font-weight: 500; font-size: 1vw; box-shadow: inset 0 0 0.5vw rgba(0,0,0,0.5);">${w.id}</div>`
+                            content: `<div class="p-2" style="height: 100%; width: 100%; background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 0.1vw solid rgba(255,255,255,0.05); border-radius: 0.5vw; display: flex; align-items: center; justify-content: center; cursor: grab; color: #f8fafc; font-weight: 600; font-size: 1vw; box-shadow: 0 8px 20px rgba(0,0,0,0.4); transition: all 0.2s ease;">${w.id}</div>`
                         }));
                         dashboardGrid.load(savedWidgets);
                         
@@ -49,12 +49,17 @@
             designerArea.style.width = "100%";
             designerArea.style.height = "50vh";
             designerArea.style.minHeight = "50vh";
-            designerArea.style.border = "0.15vw dashed #0d6efd";
-            designerArea.style.backgroundColor = "#111";
+            designerArea.style.border = "0.15vw dashed rgba(56, 189, 248, 0.4)";
+            designerArea.style.backgroundColor = "rgba(15, 23, 42, 0.3)";
+            designerArea.style.backgroundImage = "radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px)";
+            designerArea.style.backgroundSize = "1.5vw 1.5vw";
+            designerArea.style.borderRadius = "0.5vw";
+            designerArea.style.boxSizing = "border-box";
 
             dashboardGrid = GridStack.init({
                 column: 12, maxRow: 12, cellHeight: "4vh", 
                 acceptWidgets: ".grid-stack-item", removable: true, float: true,
+                disableOneColumnMode: true,
                 dragInOptions: { revert: "invalid", scroll: false, appendTo: "body", helper: "clone" },
             }, "#cardDesignerArea");
 
@@ -94,7 +99,7 @@
                     widget.setAttribute("gs-w", "3"); widget.setAttribute("gs-h", "3");
                     widget.setAttribute("gs-id", metric);
                     // Inline styling to match the dashboard item style roughly
-                    widget.innerHTML = `<div class="grid-stack-item-content p-2" style="height: 100%; width: 100%; background-color: #1f2937; border: 0.1vw solid #374151; border-radius: 0.4vw; display: flex; align-items: center; justify-content: center; cursor: grab; color: #f8fafc; font-weight: 500; font-size: 1vw; box-shadow: inset 0 0 0.5vw rgba(0,0,0,0.5);">${metric}</div>`;
+                    widget.innerHTML = `<div class="grid-stack-item-content p-2" style="background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 0.1vw solid rgba(255,255,255,0.05); border-radius: 0.5vw; display: flex; align-items: center; justify-content: center; cursor: grab; color: #f8fafc; font-weight: 600; font-size: 1vw; box-shadow: 0 8px 20px rgba(0,0,0,0.4); transition: all 0.2s ease;">${metric}</div>`;
                     widget.style.width = "8vw";
                     widget.style.height = "4vw";
                     widget.style.position = "relative";
