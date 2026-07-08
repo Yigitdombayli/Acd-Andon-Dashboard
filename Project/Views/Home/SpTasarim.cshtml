@@ -1,4 +1,4 @@
-@model AcdProject.Models.Entities.AndonViewModel
+@model AcdProject.Models.ViewModels.AndonViewModel
 @{
     ViewData["Title"] = "SP Tasarım";
 }
@@ -14,7 +14,7 @@
                 <h5>Prosedürler (SP)</h5>
                 <p class="text-muted small">Düzenlemek istediğiniz prosedürü seçin.</p>
                 <div class="ProcedureList mt-4">
-                    @foreach(var procedure in Model.Procedures) {
+                    @foreach(var procedure in Model.Procedures ?? new List<AcdProject.Models.Entities.ProcedureModel>()) {
                         <div class="form-check mb-2">
                             <input class="form-check-input procedure-radio" type="radio" name="selectedSp" value="@procedure.Name" id="@procedure.Id" />
                             <label class="form-check-label" for="@procedure.Id">@procedure.Name</label>

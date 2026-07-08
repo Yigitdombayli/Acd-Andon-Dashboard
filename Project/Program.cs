@@ -1,6 +1,11 @@
+using AcdProject.Services;
+using AcdProject.Services.Interfaces;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IAndonDataService, AndonDataService>();
+builder.Services.AddScoped<IMachineService, MachineService>();
 
 builder.Services.AddCors(options =>
 {

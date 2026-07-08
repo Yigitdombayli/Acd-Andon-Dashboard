@@ -1,4 +1,4 @@
-@model AcdProject.Models.Entities.AndonViewModel
+@model AcdProject.Models.ViewModels.AndonViewModel
 @{
     ViewData["Title"] = "Şablon Tasarım";
 }
@@ -40,7 +40,7 @@
                     <i class="bi bi-info-circle text-info"></i> İpucu: Layout kapasitesinden daha az makine seçebilirsiniz. Kalan slotlar ekranda boş bırakılır.
                 </div>
                 <div class="row" id="machineListContainer">
-                    @foreach (var machine in Model.Machines)
+                    @foreach (var machine in Model.Machines ?? new List<AcdProject.Models.Entities.MachineModel>())
                     {
                         <div class="col-md-4 mb-2">
                             <div class="form-check">

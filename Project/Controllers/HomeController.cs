@@ -1,20 +1,18 @@
-using System.Data;
-using System.IO;
-using System.Text.Json;
-using AcdProject.Models.Entities;
-using Dapper;
+using AcdProject.Models.ViewModels;
+using AcdProject.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.SqlClient;
 
 namespace AcdProject.Project.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly string _connectionString;
+        private readonly IAndonDataService _andonDataService;
+        private readonly IMachineService _machineService;
 
-        public HomeController(IConfiguration configuration)
+        public HomeController(IAndonDataService andonDataService, IMachineService machineService)
         {
-            _connectionString = configuration.GetConnectionString("DefaultConnection");
+            _andonDataService = andonDataService;
+            _machineService = machineService;
         }
 
         public IActionResult Index()
@@ -29,46 +27,19 @@ namespace AcdProject.Project.Controllers
 
         public IActionResult SpTasarim()
         {
-            string filePath = Path.Combine(
-                Directory.GetCurrentDirectory(),
-                "Data",
-                "andonData.json"
-            );
-            string jsonString = System.IO.File.ReadAllText(filePath);
-            var viewModel = JsonSerializer.Deserialize<AndonViewModel>(
-                jsonString,
-                new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
-            );
+            var viewModel = _andonDataService.GetAndonData();
             return View(viewModel);
         }
 
         public IActionResult SablonTasarim()
         {
-            string filePath = Path.Combine(
-                Directory.GetCurrentDirectory(),
-                "Data",
-                "andonData.json"
-            );
-            string jsonString = System.IO.File.ReadAllText(filePath);
-            var viewModel = JsonSerializer.Deserialize<AndonViewModel>(
-                jsonString,
-                new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
-            );
+            var viewModel = _andonDataService.GetAndonData();
             return View(viewModel);
         }
 
         public IActionResult MakineSpEslesme()
         {
-            string filePath = Path.Combine(
-                Directory.GetCurrentDirectory(),
-                "Data",
-                "andonData.json"
-            );
-            string jsonString = System.IO.File.ReadAllText(filePath);
-            var viewModel = JsonSerializer.Deserialize<AndonViewModel>(
-                jsonString,
-                new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
-            );
+            var viewModel = _andonDataService.GetAndonData();
             return View(viewModel);
         }
 
@@ -85,17 +56,9 @@ namespace AcdProject.Project.Controllers
         [HttpGet]
         public async Task<IActionResult> MakineDurumGetirApi(string makineKodu)
         {
-            using (var connection = new SqlConnection(_connectionString))
-            {
-                var spSonucu = await connection.QueryFirstOrDefaultAsync<MakineDurumuModel>(
-                    "Ctrl_FVPlascamDurus",
-                    new { T_Adi = makineKodu },
-                    commandType: CommandType.StoredProcedure
-                );
+            var spSonucu = await _machineService.GetMakineDurumuAsync(makineKodu);
 
-                // View yerine saf JSON verisi dönüyoruz
-                return Json(spSonucu);
-            }
+            return Json(spSonucu);
         }
     }
 }
