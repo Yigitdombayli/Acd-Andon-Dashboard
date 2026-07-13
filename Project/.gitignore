@@ -1,2 +1,13 @@
 bin/
 obj/
+
+.vs/
+.vscode/
+*.user
+*.suo
+
+*.env
+.env
+secrets.json
+
+.DS_Store
