@@ -1,14 +1,52 @@
 class DashboardExportManager {
     constructor() {
-        this.allTemplates = JSON.parse(localStorage.getItem("andonTemplates")) || [];
+        this.allTemplates = [];
         this.listArea = document.getElementById("templateListArea");
         this.btnStartDashboard = document.getElementById("btnStartDashboard");
         this.rotationIntervalInput = document.getElementById("rotationInterval");
     }
 
-    init() {
+    async init() {
+        await this.loadTemplates();
         this.renderTemplateList();
         this.bindEvents();
+    }
+
+    async loadTemplates() {
+        try {
+            const response = await fetch('/api/templates');
+            if (response.ok) {
+                const apiTemplates = await response.json();
+                this.allTemplates = apiTemplates.map(t => {
+                    const groupedMap = {};
+                    (t.mapping || []).forEach(m => {
+                        if (!groupedMap[m.machineId]) {
+                            groupedMap[m.machineId] = {
+                                machineId: m.machineId,
+                                machineName: m.machineName,
+                                spIds: [],
+                                spId: m.spId
+                            };
+                        }
+                        if (!groupedMap[m.machineId].spIds.includes(m.spId)) {
+                            groupedMap[m.machineId].spIds.push(m.spId);
+                        }
+                    });
+                    
+                    return {
+                        id: t.id,
+                        templateName: t.templateName,
+                        layout: t.layout,
+                        createdAt: t.createdAt,
+                        mapping: Object.values(groupedMap)
+                    };
+                });
+            } else {
+                console.error("Şablonlar yüklenemedi.");
+            }
+        } catch (error) {
+            console.error("API hatası:", error);
+        }
     }
 
     renderTemplateList() {
@@ -71,12 +109,23 @@ class DashboardExportManager {
         });
     }
 
-    handleDelete(btnElement) {
-        const idx = btnElement.getAttribute("data-index");
+    async handleDelete(btnElement) {
+        const index = btnElement.getAttribute("data-index");
+        const tpl = this.allTemplates[index];
+        
         if (confirm("Bu şablonu silmek istediğinize emin misiniz?")) {
-            this.allTemplates.splice(idx, 1);
-            localStorage.setItem("andonTemplates", JSON.stringify(this.allTemplates));
-            window.location.reload();
+            try {
+                const response = await fetch(`/api/templates/${tpl.id}`, { method: 'DELETE' });
+                if (response.ok) {
+                    this.allTemplates.splice(index, 1);
+                    this.listArea.innerHTML = "";
+                    this.renderTemplateList();
+                } else {
+                    alert("Şablon silinemedi.");
+                }
+            } catch (error) {
+                console.error("Silme hatası:", error);
+            }
         }
     }
 

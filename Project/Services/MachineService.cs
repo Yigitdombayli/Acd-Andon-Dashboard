@@ -26,7 +26,32 @@ namespace AcdProject.Services
                     commandType: CommandType.StoredProcedure
                 );
 
-                return spSonucu!;
+                if (spSonucu == null)
+                {
+                    return new MakineDurumuModel
+                    {
+                        Equipment = makineKodu,
+                        Value = "--",
+                        BackColor = "000000",
+                        ForeColor = "FFFFFF",
+                        VHeader = "",
+                        HHeader = "",
+                        Product = "",
+                        DurusAdi = "",
+                        Kalip = ""
+                    };
+                }
+
+                spSonucu.Value ??= "--";
+                spSonucu.BackColor ??= "000000";
+                spSonucu.ForeColor ??= "FFFFFF";
+                spSonucu.VHeader ??= "";
+                spSonucu.HHeader ??= "";
+                spSonucu.Product ??= "";
+                spSonucu.DurusAdi ??= "";
+                spSonucu.Kalip ??= "";
+
+                return spSonucu;
             }
         }
     }

@@ -159,9 +159,9 @@
 /home/dombayli/MES-Andon-Dashboard/Project/obj/Debug/net9.0/compressed/wgpdrauk6e-{0}-0ka51mkqg7-0ka51mkqg7.gz
 /home/dombayli/MES-Andon-Dashboard/Project/obj/Debug/net9.0/compressed/iw5vt0rioz-{0}-83j8iai7uj-83j8iai7uj.gz
 /home/dombayli/MES-Andon-Dashboard/Project/obj/Debug/net9.0/compressed/tfogegwtoh-{0}-j70knkphxh-j70knkphxh.gz
-/home/dombayli/MES-Andon-Dashboard/Project/obj/Debug/net9.0/compressed/v93l1a4zuu-{0}-h5uhnj3n12-h5uhnj3n12.gz
 /home/dombayli/MES-Andon-Dashboard/Project/obj/Debug/net9.0/compressed/1ttpkh76ml-{0}-uen6skg4rd-uen6skg4rd.gz
 /home/dombayli/MES-Andon-Dashboard/Project/obj/Debug/net9.0/compressed/75kve81q21-{0}-6gk57ngqf9-6gk57ngqf9.gz
-/home/dombayli/MES-Andon-Dashboard/Project/obj/Debug/net9.0/compressed/6yx74knl8k-{0}-8n4wkchu2o-8n4wkchu2o.gz
 /home/dombayli/MES-Andon-Dashboard/Project/obj/Debug/net9.0/compressed/jyb5y5usy8-{0}-54nz0ekbhp-54nz0ekbhp.gz
 /home/dombayli/MES-Andon-Dashboard/Project/obj/Debug/net9.0/compressed/puiugsta0y-{0}-ooo1xk4ouy-ooo1xk4ouy.gz
+/home/dombayli/MES-Andon-Dashboard/Project/obj/Debug/net9.0/compressed/v93l1a4zuu-{0}-apcq3eljgq-apcq3eljgq.gz
+/home/dombayli/MES-Andon-Dashboard/Project/obj/Debug/net9.0/compressed/6yx74knl8k-{0}-2yaemo4aeh-2yaemo4aeh.gz

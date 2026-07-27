@@ -6,6 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IAndonDataService, AndonDataService>();
 builder.Services.AddScoped<IMachineService, MachineService>();
+builder.Services.AddScoped<ITemplateService, TemplateService>();
 
 builder.Services.AddCors(options =>
 {
@@ -13,7 +14,7 @@ builder.Services.AddCors(options =>
         "AllowFrontend",
         policy =>
             policy
-                .WithOrigins("http://127.0.0.1:5500", "http://localhost:5500")
+                .SetIsOriginAllowed(origin => true) // Allow any origin
                 .AllowAnyMethod()
                 .AllowAnyHeader()
                 .AllowCredentials()
